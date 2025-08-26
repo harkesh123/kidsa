@@ -1,15 +1,40 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  /* Brand color tokens */
+  --brand-orange: #FF914D;
+  --brand-blue: #4DA6FF;
+  --brand-beige: #FFF6F0;
+  --brand-red: #FF4D4D;
+  --brand-green: #4DFF88;
+  --brand-purple: #8B5CF6;
+  --brand-teal: #14B8A6;
+  --brand-ink: #1E293B;
+  
+  /* Legacy colors for compatibility */
+  --primary-coral: #FF6B6B;
+  --primary-coral-light: #FF8A95;
+  --primary-coral-dark: #E55A5A;
+  --secondary-turquoise: #1DD3B0;
+  --secondary-turquoise-light: #47E3C7;
+  --secondary-turquoise-dark: #17B899;
+  --warm-white: #FFF9F6;
+  --light-gray: #F8F8F8;
+  --light-blue: #E0F2FE;
+  --navy-blue: #1E293B;
+  --off-white: #F1F5F9;
+  --soft-gray: #4B5563;
+  --gentle-beige: #F5F1EB;
+  --soft-yellow: #FEF3C7;
+  --soft-purple: #EDE9FE;
+  --soft-green: #ECFDF5;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +47,91 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Poppins, Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* Utility classes */
+@layer components {
+  .card-surface {
+    @apply rounded-xl shadow-lg border border-black/5 bg-white;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange;
+  }
+}
+
+/* Global styles */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure form inputs have proper text color */
+input, textarea, select {
+  color: #1f2937 !important; /* gray-800 */
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9ca3af; /* gray-400 */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-orange);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e07d3f;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--brand-orange);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
